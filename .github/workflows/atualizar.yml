@@ -9,18 +9,21 @@ jobs:
   atualizar:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar lista do Dontpad
+      - name: 📥 Pegar o repositório
+        uses: actions/checkout@v4   # ← FALTAVA ISSO!
+        
+      - name: 📥 Baixar lista do Dontpad
         run: |
-          curl -sL "https://dontpad.com/colaborative.m3u" > lista.m3u
+          curl -sL "https://dontpad.com/colaborative.m3u.txt" > lista_bruta.txt
           
-      - name: Verificar se baixou corretamente
+      - name: ⚠️ Verificar se baixou corretamente
         run: |
-          if [ ! -s lista.m3u ]; then
+          if [ ! -s lista_bruta.txt ]; then
             echo "⚠️ Dontpad vazio ou indisponível — nada para atualizar"
             exit 0
           fi
           
-      - name: Adicionar cabeçalho e data
+      - name: 📝 Adicionar cabeçalho e data
         run: |
           DATA_ATUAL=$(date "+%Y-%m-%d %H:%M:%S")
           TEMP=$(mktemp)
@@ -29,14 +32,14 @@ jobs:
           echo "# Atualizado em: $DATA_ATUAL" >> "$TEMP"
           echo "# Fonte: dontpad.com/colaborative.m3u" >> "$TEMP"
           echo "" >> "$TEMP"
-          cat lista.m3u >> "$TEMP"
+          cat lista_bruta.txt >> "$TEMP"
           mv "$TEMP" lista.m3u
           
-      - name: Salvar e publicar
+      - name: 📤 Salvar e publicar
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add lista.m3u
-          git commit -m "🔄 Lista atualizada: $(date "+%Y-%m-%d %H:%M")" || echo "✅ Sem alterações para salvar"
+          git commit -m "🔄 Lista atualizada: $(date "+%Y-%m-%d %H:%M")" || echo "✅ Sem alterações"
           git push
         continue-on-error: true
