@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Baixar lista do Dontpad
         run: |
-          curl -sL "https://dontpad.com/colaborative.m3u.txt" > lista.m3u
+          curl -sL "https://dontpad.com/colaborative.m3u" > lista.m3u
           
       - name: Verificar se baixou corretamente
         run: |
