@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/barataoanarcopunk-star/colaborative.m3u8/main/
 
 ### ✏️ Para colaborar:
 
-1. Acesse: **[https://dontpad.com/colaborative.m3u](https://dontpad.com/colaborative.m3u)**
+1. Acesse: **[https://dontpad.com/colaborative.m3u.txt](https://dontpad.com/colaborative.m3u.txt)**
 2. Adicione, corrija ou remova links que não estão mais funcionando
 3. As alterações serão revisadas e integradas à lista principal em breve
 
