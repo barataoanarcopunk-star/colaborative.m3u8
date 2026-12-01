@@ -1,0 +1,42 @@
+name: Atualizar Lista
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar lista do Dontpad
+        run: |
+          curl -sL "https://dontpad.com/colaborative.m3u.txt" > lista.m3u
+          
+      - name: Verificar se baixou corretamente
+        run: |
+          if [ ! -s lista.m3u ]; then
+            echo "⚠️ Dontpad vazio ou indisponível — nada para atualizar"
+            exit 0
+          fi
+          
+      - name: Adicionar cabeçalho e data
+        run: |
+          DATA_ATUAL=$(date "+%Y-%m-%d %H:%M:%S")
+          TEMP=$(mktemp)
+          echo "#EXTM3U" > "$TEMP"
+          echo "# Lista Colaborativa" >> "$TEMP"
+          echo "# Atualizado em: $DATA_ATUAL" >> "$TEMP"
+          echo "# Fonte: dontpad.com/colaborative.m3u" >> "$TEMP"
+          echo "" >> "$TEMP"
+          cat lista.m3u >> "$TEMP"
+          mv "$TEMP" lista.m3u
+          
+      - name: Salvar e publicar
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add lista.m3u
+          git commit -m "🔄 Lista atualizada: $(date "+%Y-%m-%d %H:%M")" || echo "✅ Sem alterações para salvar"
+          git push
+        continue-on-error: true
